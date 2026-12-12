@@ -13,7 +13,6 @@ if (headerContainer) {
     const siteRoot = new URL("../../", scriptUrl);
 
     const links = [
-        { label: "Blog", href: new URL("blog/index.html", siteRoot).href, key: "blog" },
         { label: "Jeux", href: new URL("games/index.html", siteRoot).href, key: "games" },
         { label: "Musique", href: new URL("music/index.html", siteRoot).href, key: "music" },
         { label: "Écrits", href: new URL("works/index.html", siteRoot).href, key: "works" },
