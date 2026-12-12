@@ -11,6 +11,9 @@ img {
     object-fit: cover;
     transition: border-radius 0.3s ease;
     filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.2));
+    transition: border-radius 0.3s ease,
+                transform 0.2s ease,
+                opacity 0.2s ease;
 }
 
 img.spin {
@@ -20,6 +23,8 @@ img.spin {
     display: block;
     margin: 20px auto;
     cursor: pointer;
+    transition: scale 0.2s ease, opacity 0.2s ease,
+                border-radius 0.3s ease;
 }
 
 #pfp_desc {
@@ -34,4 +39,9 @@ img.spin {
     100% {
         transform: rotate(1turn);
     }
+}
+
+#pfp:hover {
+    scale: 1.05;
+    opacity: 0.95;
 }
