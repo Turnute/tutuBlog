@@ -12,26 +12,47 @@
 
     <link rel="icon" type="image/png" href="assets/images/pfp.png">
     <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/home.css">
 </head>
 
 <body>
     <div id="site-header"></div>
 
-    <main class="page-content">
-        <div id="pfp_div">
-            <p id="pfp_desc"><i>slt c moi :D</i></p>
-            <img id="pfp" src="assets/images/lynovirus.png" alt="Photo de profil de Turnute" title="Hé mais c'est moi ça !">
-        </div>
+    <main class="page-content home-page">
+        <section class="home-intro" aria-labelledby="home-title">
+            <div class="home-intro__text">
+                <h1 id="home-title">Bonjour, vous !</h1>
+                <p>Je m'appelle <strong>Turnute</strong>, développeur rêveur, et ceci est mon atelier.</p>
+                <p>Bienvenue à l'Atelier des Rêves, mon petit espace de création où je partage les projets et univers qui me tiennent à cœur.</p>
+            </div>
+            <div id="pfp_div">
+                <img id="pfp" src="assets/images/lynovirus.png" alt="Photo de profil de Turnute" title="Hé mais c'est moi ça !">
+                <p id="pfp_desc"><i>slt c moi :D</i></p>
+            </div>
+        </section>
 
-        <div class="cadre">
-            <h1>Bonjour, vous !</h1>
-            <p>
-                Bienvenue à l'Atelier des Rêves, mon petit espace de création où je partage les projets et univers qui me tiennent à cœur.<br>
-                Je m'appelle <b>Turnute</b>, développeur rêveur, et ceci est mon atelier.<br>
-                Vous y trouverez des jeux, de la musique, des écrits, des personnages, et bien plus encore.<br>
-                Lecteur, lectrice, la porte de l'atelier est ouverte. Il vous revient, à présent, de la franchir.
-            </p>
-        </div>
+        <nav class="home-links" aria-label="Explorer l'atelier">
+            <a class="home-link home-link--games" href="games/index.html">
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                <h2>Jeux</h2>
+                <p>Mes jeux et projets de développement.</p>
+            </a>
+            <a class="home-link home-link--music" href="music/index.html">
+                <i class="fa-solid fa-music" aria-hidden="true"></i>
+                <h2>Musique</h2>
+                <p>Compositions, arrangements et MuVidéo.</p>
+            </a>
+            <a class="home-link home-link--works" href="works/index.html">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <h2>Écrits</h2>
+                <p>Récits, univers et analyses de game design.</p>
+            </a>
+            <a class="home-link home-link--ocs" href="ocs/index.html">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <h2>OCs</h2>
+                <p>Mes personnages, leurs histoires et leurs relations.</p>
+            </a>
+        </nav>
     </main>
 
     <footer class="social-links">

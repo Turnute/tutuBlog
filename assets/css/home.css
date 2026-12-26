@@ -1,0 +1,132 @@
+/* Accueil : présentation et navigation reprennent les panneaux des autres index. */
+.home-page {
+    --home-ink: #1d102b;
+    width: min(1180px, calc(100% - 2rem));
+    margin: clamp(1.5rem, 4vw, 3rem) auto 3rem;
+    padding: 0;
+    color: var(--home-ink);
+}
+
+.home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(1rem, 4vw, 3rem);
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.home-intro__text {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: rgba(16, 10, 25, .88);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 18px;
+    color: #f7f4ff;
+}
+
+.home-intro h1 {
+    margin: 0 0 .75rem;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+}
+
+.home-intro__text p {
+    margin: .6rem 0;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.home-page #pfp_div {
+    text-align: center;
+}
+
+.home-page #pfp {
+    width: clamp(100px, 14vw, 150px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.home-page #pfp_desc {
+    margin: .5rem 0 0;
+    font-size: .95rem;
+    color: var(--home-ink);
+}
+
+.home-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+    padding: 1rem;
+    background: rgba(16, 10, 25, .88);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 18px;
+}
+
+.home-link {
+    display: block;
+    padding: 1rem;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 12px;
+    color: #f7f4ff;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+}
+
+.home-link i {
+    color: #e3c9ff;
+    font-size: 1.3rem;
+}
+
+.home-link h2 {
+    font-size: 1.3rem;
+    margin: .6rem 0 .4rem;
+}
+
+.home-link p {
+    color: #e4dfea;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+    border-color: #e3c9ff;
+    background: rgba(255, 255, 255, .1);
+}
+
+.home-link:focus-visible {
+    outline: 2px solid #e3c9ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .home-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .home-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .home-page #pfp_div {
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .home-links {
+        grid-template-columns: minmax(0, 1fr);
+        padding: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-link {
+        transition: none;
+    }
+}

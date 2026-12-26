@@ -881,3 +881,19 @@ body[data-global-header-style="minecraft-card"] .global-site-header {
     outline: 2px dashed rgba(75, 53, 37, 0.5);
     outline-offset: 3px;
 }
+
+/* Les livres restent défilables sur ordinateur et en plein écran sur mobile. */
+body[data-global-header-style="minecraft-card"] .book-page {
+    font-size: clamp(1rem, 1.4cqi, 1.1rem);
+    line-height: 1.55;
+}
+body[data-global-header-style="minecraft-card"] .book-page p {
+    text-align: left;
+    overflow-wrap: break-word;
+}
+body[data-global-header-style="minecraft-card"] .book-page .notes,
+body[data-global-header-style="minecraft-card"] .story .book-page p,
+body[data-global-header-style="minecraft-card"] .book-page .char p {
+    font-size: 1rem;
+    line-height: 1.5;
+}

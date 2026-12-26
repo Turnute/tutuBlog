@@ -23,22 +23,22 @@
                 width="900" />
             <ul class="navbar-list">
                 <li>
-                    <button class="nav-button" data-target="general-info" type="button">
+                    <button class="nav-button is-active" data-target="general-info" type="button" aria-pressed="true">
                         Livre 1 - Infos Générales
                     </button>
                 </li>
                 <li>
-                    <button class="nav-button" data-target="story" type="button">
+                    <button class="nav-button" data-target="story" type="button" aria-pressed="false">
                         Livre 2 - Histoire
                     </button>
                 </li>
                 <li>
-                    <button class="nav-button" data-target="character-notes" type="button">
+                    <button class="nav-button" data-target="character-notes" type="button" aria-pressed="false">
                         Livre 3 - Notes de Personnage
                     </button>
                 </li>
                 <li>
-                    <button class="nav-button" data-target="illustrations" type="button">
+                    <button class="nav-button" data-target="illustrations" type="button" aria-pressed="false">
                         Livre 4 - Illustrations
                     </button>
                 </li>
@@ -58,7 +58,6 @@
                         "The Light That Comes Through"<br />
                         <em>Sparkbird</em>
                     </p>
-                    </img>
                 </div>
             </section>
         </nav>
@@ -68,13 +67,13 @@
             <img alt="" decoding="async" height="720" src="../../assets/images/oc-gallery/alice/loop_bg.png"
                 width="1280" />
         </div>
-        <section aria-label="Book" class="book">
+        <section aria-label="Livres d’Alice" class="book is-open">
             <button aria-label="Refermer le livre" class="book-close-button" type="button">
                 ✦
             </button>
             <img alt="" class="book-image" decoding="async" height="621" loading="lazy"
                 src="../../assets/images/oc-gallery/alice/book_bg.png" width="960" />
-            <section class="general-info book-section" data-book-section="general-info">
+            <section class="general-info book-section is-active" data-book-section="general-info">
                 <article class="book-page book-page-left">
                     <h1>Alice</h1>
                     <h2>Informations Générales</h2>
@@ -396,7 +395,7 @@
                         <a href="../../assets/images/oc-gallery/alice/alice1nobg.png" rel="noopener" target="_blank">
                             <img alt="" decoding="async" height="1400" loading="lazy"
                                 src="../../assets/images/oc-gallery/alice/alice1nobg.webp" width="840">
-                            </img></a>
+                            </a>
                         <p>Artwork par
                             <a href="https://x.com/Santithur" rel="noopener" target="_blank">Santithur</a>
                         </p>
@@ -407,7 +406,7 @@
                         <a href="../../assets/images/oc-gallery/alice/alice2nobg.png" rel="noopener" target="_blank">
                             <img alt="" decoding="async" height="1400" loading="lazy"
                                 src="../../assets/images/oc-gallery/alice/alice2nobg.webp" width="840">
-                            </img></a>
+                            </a>
                         <p>Artwork par
                             <a href="https://x.com/Santithur" rel="noopener" target="_blank">Santithur</a>
                         </p>
@@ -437,6 +436,7 @@
                 });
 
                 navButtons.forEach(navButton => {
+                    navButton.setAttribute("aria-pressed", String(navButton === button));
                     navButton.classList.toggle(
                         "is-active",
                         navButton === button
@@ -458,6 +458,7 @@
 
                 navButtons.forEach(navButton => {
                     navButton.classList.remove("is-active");
+                    navButton.setAttribute("aria-pressed", "false");
                 });
             }, { once: true });
         });

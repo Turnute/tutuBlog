@@ -10,43 +10,42 @@ body {
     font-size: 1rem;
     font-weight: 500;
     color: #ffffff;
-    
+    --mh-gutter: clamp(16px, 3.2vw, 56px);
+    --mh-content-width: 1560px;
 }
 
 /* ========================= CARTE ========================= */
 .guild-card {
     position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
     width: 100%;
-    min-height: calc(100vh - 80px);
-    overflow: visible;
+    min-height: calc(100vh - 72px);
+    min-height: calc(100svh - 72px);
+    overflow: hidden;
+    border-bottom: 10px solid #000000f6;
 }
 
 .guild-card .bg {
     position: absolute;
     inset: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
     object-fit: cover;
     filter: blur(4px);
-    border-bottom: 10px solid #000000f6;
 }
 
 /* ========================= INFOBOX ========================= */
 .infobox-content {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
     z-index: 2;
-
-    width: 50%;
-    min-width: 50%;
-    max-width: 50%;
-    min-height: 100%;
-    height: 100.75%;
+    min-width: 0;
     box-sizing: border-box;
-    overflow: visible;
 
-    padding: 1.25rem 1.5rem 2rem 1.5rem;
+    padding: 1.25rem clamp(1rem, 2vw, 1.5rem) 2rem;
 
     background: linear-gradient(
         to right,
@@ -58,7 +57,7 @@ body {
 
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: clamp(.85rem, 2.2vh, 2rem);
 }
 
 /*  header  */
@@ -167,11 +166,11 @@ body {
 .ibox-row {
     position: relative;
     display: grid;
-    grid-template-columns: 118px 1fr;
+    grid-template-columns: 118px minmax(0, 1fr);
     gap: 1rem;
     align-items: start;
 
-    padding: 0.8rem 0;
+    padding: clamp(.45rem, 1.1vh, .8rem) 0;
 
     font-family: "Cormorant Garamond", serif;
     font-size: 1.05rem;
@@ -210,6 +209,8 @@ body {
     font-size: 1.35rem;
     font-weight: 600;
     color: #ffffff;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .ibox-value em {
@@ -221,21 +222,23 @@ body {
 /* petit responsive */
 @media (max-width: 1100px) {
     .infobox-content {
-        width: min(48%, 520px);
         padding: 1.25rem 1.25rem 1.5rem;
     }
 
     .ibox-row {
-        grid-template-columns: 100px 1fr;
+        grid-template-columns: 100px minmax(0, 1fr);
         font-size: 1.05rem;
     }
 }
 
 @media (max-width: 860px) {
+    .guild-card {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+    }
+
     .infobox-content {
-        position: relative;
         width: 100%;
-        height: auto;
     }
 }
 
@@ -251,17 +254,17 @@ body {
     margin-left: -5%;
 }
 
-.infobox-weapons img {
-    width: 75px;
-}
-
 .infobox-weapons {
-    padding: 20px;
+    min-width: 0;
+    padding: clamp(6px, 1vw, 20px);
     background-color: #00000021;
     border-radius: 32px;
 }
 
 .infobox-weapons table {
+    width: min(100%, 620px);
+    table-layout: fixed;
+    border-spacing: clamp(2px, .55vw, 8px);
     margin: 0 auto;
 }
 
@@ -271,10 +274,15 @@ body {
 }
 
 .infobox-weapons img {
+    display: block;
+    width: min(75px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
     border: 1px solid #050505f6;
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: #000000d3;
-    margin: 5px 10px 5px 10px;
+    margin: 0 auto;
 }
 
 [class^="rank-"]::after {
@@ -303,13 +311,31 @@ body {
     font-size: 17.5px;
 }
 
-/* ========================= APPARENCE ========================= */
+@media (max-width: 860px) {
+    .infobox-weapons td[class^="rank-"]::after {
+        font-size: clamp(.55rem, 1.5vw, .95rem);
+    }
+}
+
+/* ========================= DOSSIER SOUS LA CARTE ========================= */
+.main-content > :not(.guild-card),
+body[data-global-header-style="mh-guild-card"] .footer-note {
+    width: min(var(--mh-content-width), calc(100% - var(--mh-gutter) - var(--mh-gutter)));
+    margin-inline: auto;
+}
+
 .appearance {
-    margin-top: 50px;
+    margin-top: 2rem;
     display: grid;
-    grid-template-columns: 3fr 7fr;
-    gap: 40px;
-    align-items: center;
+    grid-template-columns: minmax(265px, .85fr) minmax(0, 2fr);
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+}
+
+.appearance > .card {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 2vw, 1.75rem);
 }
 
 .card {
@@ -328,12 +354,21 @@ body {
 }
 
 h3 {
-    text-align: center;
     position: relative;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 1.5rem;
+    margin: 0 0 1rem;
+    text-align: left;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.55rem;
     font-weight: 700;
-    color: #e9e7e3;
+    color: #f2dfbf;
+}
+
+/* Le motif en losange appartient déjà aux cartes de guilde. */
+.main-content h3::before {
+    content: "❖";
+    margin-right: .55em;
+    color: #e8d4a8;
+    font-size: .75em;
 }
 
 .details {
@@ -343,17 +378,17 @@ h3 {
 }
 
 .details p {
-    text-align: justify;
-    margin-top: 0;
-    font-family: "Cormorant Garamond", serif;
+    text-align: left;
+    margin: 0 0 1rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 1.25rem;
     font-weight: 500;
     color: #eeedec;
-    line-height:auto;
+    line-height: 1.5;
 }
 
-.details p::first-letter {
-    margin-left:25px ;
+.details p:last-child {
+    margin-bottom: 0;
 }
 /* ========================= ARMURE ========================= */
 
@@ -367,11 +402,12 @@ h3 {
 }
 
 .armor table {
-    margin: 0 10px 0 0;
+    width: 100%;
+    margin: 0;
 }
 
 .armor td {
-    text-align: justify;
+    text-align: left;
     position: relative;
     font-family: "Cormorant Garamond", serif;
     font-size: 1.2rem;
@@ -389,17 +425,11 @@ h3 {
 /* ========================= BIO ========================= */
 
 .bio {
+    margin-block: 2.25rem;
+    padding: clamp(1.15rem, 2.5vw, 2.1rem);
     border-top: 1px dashed rgba(230, 210, 170, 0.5);
-    border-bottom: 1px dashed rgba(230, 210, 170, 0);
-    border-left: 3px inset #ffffff;
-    border-right: 3px inset #ffffff;
-    margin-top: 35px;
-    margin-bottom: 35px;
-    margin-left: 10%;
-    margin-right: 10%;
-    padding-left:2.5%;
-    padding-right:2.5%;
-
+    border-left: 3px double #bca987;
+    border-right: 1px solid #3c382f;
     background: linear-gradient(
         to top,
         rgba(15, 15, 15, 0.92) 0%,
@@ -409,18 +439,17 @@ h3 {
 }
 
 .bio p {
-    text-align: justify;
-    position: relative;
-    font-family: "Cormorant Garamond", serif;
+    text-align: left;
+    margin: 0 0 1rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 1.5;
     color: #eeedec;
 }
 
-.bio p::first-letter {
-    font-size: 1.6rem;
-    font-weight: 800;
-    margin-left: -15px;
+.bio p:last-child {
+    margin-bottom: 0;
 }
 
 .bio h3 {
@@ -429,8 +458,9 @@ h3 {
 
 /* ========================= RELATIONS ========================= */
 .relations {
+    margin-block: 2.25rem;
     border-top: 1px dashed rgba(230, 210, 170, 0.5);
-    padding-top: 15px;
+    padding-top: 1.35rem;
 }
 
 .relations h3 {
@@ -440,27 +470,21 @@ h3 {
 .relation-content {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 30px;
-    margin-left: 1.5%;
-    margin-right: 1.5%;
+    gap: clamp(1rem, 2.4vw, 2rem);
     align-items: start;
 }
 
 .relation {
     display: grid;
-    grid-template-columns: minmax(140px, 28%) 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(115px, 28%) minmax(0, 1fr);
+    gap: clamp(.85rem, 1.7vw, 1.5rem);
     align-items: start;
-
+    min-width: 0;
+    padding: clamp(.85rem, 1.5vw, 1.25rem);
     margin: 0;
-    
-    background: linear-gradient(
-        to right,
-        rgba(0, 0, 0, 0.92) 0%,
-        rgba(0, 0, 0, 0.88) 78%,
-        rgba(0, 0, 0, 0.55) 100%
-    );
-    border-radius: 24px;
+    background: linear-gradient(120deg, #171615, #0b0b0b);
+    border: 1px solid #51483a;
+    border-radius: 16px 3px 16px 3px;
 }
 
 /* photo des relations uniquement */
@@ -469,9 +493,8 @@ h3 {
     top: auto;
     right: auto;
 
-    width: 80%;
+    width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
     margin: 0;
 
     padding: 10px 10px 24px 10px;
@@ -495,8 +518,8 @@ h3 {
 
 .relations .photo img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     display: block;
 }
 
@@ -511,35 +534,39 @@ h3 {
 }
 
 .relations .relation-text {
+    min-width: 0;
     align-self: start;
-    margin-top: 5%;
-    padding-right: 5%;
-    padding-bottom: 30px;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 .relations .relation-text p {
-    margin-top: 0;
-    text-align: justify;
-    font-family: "Cormorant Garamond", serif;
+    margin: 0 0 .75rem;
+    text-align: left;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 1.25rem;
+    line-height: 1.5;
     font-weight: 500;
     color: #eeedec;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
     .relation-content {
         grid-template-columns: 1fr;
     }
 }
 
 /* ========================= PHOTO ========================= */
-.photo {
-    position: absolute;
-    top: 10%;
-    right: 150px;
-
+.guild-card > .photo {
+    align-self: start;
+    justify-self: center;
     width: min(640px, 28vw);
+    margin: var(--mh-photo-offset, clamp(32px, 5vh, 65px)) 0 2.25rem;
+}
+
+.photo {
+    position: relative;
     height: auto;
     padding: 10px 10px 24px 10px;
     box-sizing: border-box;
@@ -558,8 +585,6 @@ h3 {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-
-    margin-right: 20px;
 }
 
 .photo img {
@@ -597,13 +622,86 @@ h3 {
 /* MUSIC PLAYER */
 .music-player {
     position: fixed;
-    right: 20px;
+    right: 12px;
     bottom: 20px;
     z-index: 9999;
     width: max-content;
+    max-width: calc(100% - 24px);
+}
+
+.music-player__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    width: fit-content;
+    min-height: 36px;
+    margin: 0 0 .35rem auto;
+    padding: .4rem .7rem;
+    box-sizing: border-box;
+    background: #181715;
+    color: #f2dfbf;
+    border: 1px solid #746650;
+    border-radius: 8px;
+    cursor: pointer;
+    font: 600 .85rem/1.2 "Segoe UI", sans-serif;
+    list-style: none;
+}
+
+.music-player__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.music-player__toggle::before {
+    content: "‹";
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.music-player[open] .music-player__toggle::before {
+    content: "›";
+}
+
+.music-player__toggle:hover,
+.music-player__toggle:focus-visible {
+    border-color: #e7d2a8;
+}
+
+.music-player__toggle:focus-visible {
+    outline: 2px solid #e7d2a8;
+    outline-offset: 2px;
+}
+
+.music-player[open] .music-player__show,
+.music-player:not([open]) .music-player__hide {
+    display: none;
+}
+
+.music-player:not([open]) {
+    right: 0;
+}
+
+.music-player:not([open]) .music-player__toggle {
+    margin-bottom: 0;
+    border-radius: 8px 0 0 8px;
+}
+
+@media (max-width: 860px) {
+    details.music-player {
+        position: static;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .music-player .music-player__toggle,
+    .music-player:not([open]) .music-player__toggle {
+        margin: 0 auto .35rem;
+        border-radius: 8px;
+    }
 }
 
 .music-player .card {
+    margin: 0;
     background-color: #000000d3;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
@@ -625,13 +723,11 @@ h3 {
 /* ========================= GALERIE ========================= */
 .galery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
     gap: 32px 24px;
-
-    margin: 35px 1.5% 0 1.5%;
-    padding-top: 15px;
+    margin-block: 2.25rem 0;
+    padding-top: 1.35rem;
     border-top: 1px dashed rgba(230, 210, 170, 0.5);
-
     align-items: start;
 }
 
@@ -639,7 +735,7 @@ h3 {
     grid-column: 1 / -1;
     margin: 0 0 0.5rem 0;
     font-size: 1.8rem;
-    text-align: center;
+    text-align: left;
 }
 
 /* chaque bloc galerie */
@@ -734,10 +830,8 @@ h3 {
 /* un peu plus compact sur mobile */
 @media (max-width: 700px) {
     .galery {
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
         gap: 24px 18px;
-        margin-left: 4%;
-        margin-right: 4%;
     }
 
     .galery-photo > a {
@@ -746,40 +840,31 @@ h3 {
 }
 
 .anecdotes {
-    margin-top: 50px;
-    padding-bottom: 20px;
+    margin-block: 2.25rem;
+    padding-block: 1.35rem 0;
+    border-top: 1px dashed rgba(230, 210, 170, 0.5);
 }
 
 .anecdotes h3 {
-    text-align: justify;
-    margin-left: 50px;
+    font-size: 1.8rem;
 }
 
 .anecdotes li {
-    text-align: justify;
-    margin-left: 50px;
-    
-    margin: 12px 6px 0;
-    font-size: 1.1rem;
-    line-height: 1.25;
-    font-style: italic;
-    font-family: "Cormorant Garamond", serif;
+    position: relative;
+    text-align: left;
+    margin: .85rem 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    font-family: "Cormorant Garamond", Georgia, serif;
     color: #ebeaea;
-
-    padding-left: 1em;
-    text-indent: -1em;
-
-    background-color: #00000028;
-    width: fit-content;
-    height: fit-content;
-    border-radius: 5px;
+    padding-left: 1.25em;
+    text-indent: -1.25em;
 }
 
 .anecdotes ul {
     list-style: none;
-    margin-left: 0px;
-    padding-left: 60px;
-    padding-right: 12.5%;
+    margin: 0;
+    padding: 0;
 }
 
 .anecdotes li:before {
@@ -788,39 +873,27 @@ h3 {
 }
 
 .litterature {
-    padding-bottom: 20px;
+    margin-block: 2.25rem;
+    padding-block: 1.35rem 0;
+    border-top: 1px dashed rgba(230, 210, 170, 0.5);
 }
 
 .litterature h3 {
-    text-align: justify;
-    margin-left: 50px;
+    font-size: 1.8rem;
 }
 
 .litterature a {
-    text-align: justify;
-    margin-left: 50px;
-    
-    margin: 0 6px 0;
-    font-size: 1.1rem;
-    line-height: 1.25;
-    font-style: italic;
-    font-family: "Cormorant Garamond", serif;
-    color: #ebeaea;
-
-    padding-left: 1em;
-    text-indent: -1em;
-
-    background-color: #00000028;
-    width: fit-content;
-    height: fit-content;
-    border-radius: 5px;
+    color: #f2dfbf;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
 }
 
 .litterature p {
-    margin-left: 0px;
-    padding-left: 60px;
-    padding-right: 12.5%;
-    font-family: "Cormorant Garamond", serif;
+    margin: .75rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 1.5;
 }
 
 /* ========================= FOOTER ========================= */
@@ -837,9 +910,76 @@ h3 {
     font-weight: 500;
     color: #dadada;
     
-    margin: 15px 30px;
+    margin: 15px 0;
 }
 
 .footer-note a {
     color: #ffffff;
+}
+
+/* Sommaire : même typographie, couleurs et séparateurs que la carte de guilde. */
+.main-content > .mh-section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: .15rem 1.4rem;
+    margin-top: 1.4rem;
+    padding: .55rem 0;
+    border-top: 1px dashed rgba(230, 210, 170, 0.5);
+    border-bottom: 1px dashed rgba(230, 210, 170, 0.5);
+}
+
+.mh-section-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .25rem 0;
+    color: #f2dfbf;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mh-section-nav a::before {
+    content: "❖";
+    font-size: .75em;
+    color: #e8d4a8;
+}
+
+.mh-section-nav a:hover,
+.mh-section-nav a:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.mh-section-nav a:focus-visible {
+    outline: 2px solid #ead3a6;
+    outline-offset: 3px;
+}
+
+body[data-global-header-style="mh-guild-card"] [id] {
+    scroll-margin-top: 100px;
+}
+
+@media (max-width: 860px) {
+    .appearance {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .main-content > .mh-section-nav {
+        gap: .1rem 1rem;
+    }
+
+    .mh-section-nav a {
+        font-size: 1.1rem;
+    }
+
+    /* Les anciennes règles mobiles communes ne doivent plus réintroduire des retraits. */
+    .main-content .anecdotes ul,
+    .main-content .litterature p {
+        padding-inline: 0;
+    }
 }

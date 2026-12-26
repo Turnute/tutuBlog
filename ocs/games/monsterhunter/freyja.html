@@ -134,16 +134,24 @@
                     </div>
                 </div>
                 <!-- ==================== PHOTO ==================== -->
-                <div class="photo" style="top:5%">
+                <div class="photo">
                     <img src="../../../assets/images/oc-gallery/freyja/purrincess_atobe_hires_front.png" alt="Illustration du personnage">
                     <p>Une étoile qui brûle d'un souffle court.</p>
                 </div>
             </div>
+            <nav class="mh-section-nav" aria-label="Sommaire de la fiche">
+                <a href="#apparence">Apparence et personnalité</a>
+                <a href="#biographie">Biographie</a>
+                <a href="#relations">Relations</a>
+                <a href="#galerie">Galerie</a>
+                <a href="#anecdotes">Anecdotes</a>
+                <a href="#note-auteur">Note de l'auteur</a>
+            </nav>
             <!-- ==================== APPARENCE ==================== -->
-            <div class="appearance">
+            <div class="appearance" id="apparence">
                 <!-- ==================== ARMURE ==================== -->
                 <div class="armor card">
-                    <h3>❖ ----- Armure Principale ----- ❖</h3>
+                    <h3>Armure principale</h3>
                     <table>
                         <tr>
                             <th>
@@ -209,26 +217,26 @@
                 </div>
                 <!-- ==================== DETAILS ==================== -->
                 <div class="details card">
-                    <h3>❖ ----- Apparence physique et personnalité ----- ❖</h3>
+                    <h3>Apparence physique et personnalité</h3>
                     <p>
                         Portant le titre d'Étoile de Saphir, Freyja est une chasseuse de renom du Nouveau Monde,
                         respectée et admirée par ses pairs. Icône de la Guilde, elle est pourtant décontractée,
                         chaleureuse et approchable : c'est le genre à se faire des amis dans chaque taverne où elle
-                        passe. Elle connait à peu près tout le monde à Astera et n'a pas peur de montrer en public
+                        passe. Elle connaît à peu près tout le monde à Astera et n'a pas peur de montrer en public
                         son affection pour ses proches. Il n'est pas rare de la trouver à piéger sa pauvre petite
                         sœur dans une étreinte chaleureuse contre son gré.
                     </p>
                     <p>
-                        Freyja est reconnaissable à ses cheveux courts roux, un visage rond parsemé de grains de beauté,
-                        et une carrure athlétique puissante. Elle arbore fièrement sous son armure en écailles de Deviljho,
+                        Freyja est reconnaissable à ses cheveux courts et roux, à son visage rond parsemé de grains de beauté
+                        et à sa carrure athlétique puissante. Elle arbore fièrement sous son armure en écailles de Deviljho,
                         une ancienne cicatrice à la poitrine. Elle n'en parle cependant jamais, préférant toujours détourner
                         la conversation par une plaisanterie. Très peu de gens en connaissent la véritable origine.  
                     </p>
                 </div>
             </div>
             <!-- ==================== BIO ==================== -->
-            <div class="bio">
-                <h3>❖ ----- Biographie ----- ❖</h3>
+            <div class="bio" id="biographie">
+                <h3>Biographie</h3>
                 <p>
                     Freyja est née dans un village sans histoire, au cœur de la région de Schrade, dans l’Ancien Monde. Elle a perdu ses deux parents à l'âge de quinze ans dans un accident de chasse, et a alors dû élever seule sa petite sœur de six ans, Marna. En grandissant, elle a suivi les traces de ses parents et s’est tournée vers la chasse afin de subvenir aux besoins de sa famille.
                 </p>
@@ -258,8 +266,8 @@
                 </p>
             </div>
             <!-- ==================== RELATIONS ==================== -->
-            <div class="relations">
-            <h3>❖ ----- Relations -----❖</h3>
+            <div class="relations" id="relations">
+            <h3>Relations</h3>
             <div class="relation-content">
                 <!-- Relation 1-->
                 <div class="relation">
@@ -328,8 +336,8 @@
             </div>
             </div>
             <!-- ==================== GALERIE ==================== -->
-            <div class="galery">
-            <h3>❖ ----- Galerie ----- ❖</h3>
+            <div class="galery" id="galerie">
+            <h3>Galerie</h3>
             <div class="galery-photo">
                 <a href = "../../../assets/images/oc-gallery/freyja/purrincess_atobe_hires.png" target="_blank" rel="noopener">
                     <img src="../../../assets/images/oc-gallery/freyja/purrincess_atobe_hires.png" alt=""/>
@@ -394,7 +402,7 @@
             </div>
             </div>
             <!-- ==================== ANECDOTE ==================== -->
-            <div class="anecdotes">
+            <div class="anecdotes" id="anecdotes">
                 <h3>Anecdotes</h3>
                 <ul>
                     <li>
@@ -424,7 +432,7 @@
                 </ul>
             </div>
             <!-- ==================== NOTE DE L'AUTEUR ==================== -->
-            <div class="bio">
+            <div class="bio" id="note-auteur">
                 <h3>Note de l'auteur</h3>
                 <p>
                     <i>Monster Hunter: World</i> est un jeu fantastique.
@@ -452,7 +460,11 @@
         
 
         <!-- ==================== MUSIQUE ==================== -->
-        <section class="music-player">
+        <details class="music-player" open>
+            <summary class="music-player__toggle">
+                <span class="music-player__show">Musique</span>
+                <span class="music-player__hide">Masquer le lecteur</span>
+            </summary>
             <div class="yt-audio-trigger card"
                 data-youtube="https://www.youtube.com/watch?v=SxlW79tDhCA"
                 tabindex="0"
@@ -461,7 +473,7 @@
                 <img src="../../../assets/images/oc-gallery/freyja/cover.png" alt="Cover" />
                 <p><a href="https://www.youtube.com/watch?v=SxlW79tDhCA" target="_blank" rel="noopener">Wildfire<br><em>Honkai: Star Rail</em></a></p>
             </div>
-        </section>
+        </details>
         <section class="footer-note">
             <div>
                 <p>

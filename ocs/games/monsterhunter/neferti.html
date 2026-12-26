@@ -150,16 +150,24 @@
                     </div>
                 </div>
                 <!-- ==================== PHOTO ==================== -->
-                <div class="photo" style="top:5%">
+                <div class="photo">
                     <img src="../../../assets/images/oc-gallery/neferti/portrait.webp" alt="Illustration du personnage">
                     <p><em>Qu'est ce qu'un Dieu peut-il offrir aux murmures de la nuit ?</em></p>
                 </div>
             </div>
+            <nav class="mh-section-nav" aria-label="Sommaire de la fiche">
+                <a href="#apparence">Apparence et personnalité</a>
+                <a href="#biographie">Biographie</a>
+                <a href="#relations">Relations</a>
+                <a href="#galerie">Galerie</a>
+                <a href="#anecdotes">Anecdotes</a>
+                <a href="#note-auteur">Note de l'auteur</a>
+            </nav>
             <!-- ==================== APPARENCE ==================== -->
-            <div class="appearance">
+            <div class="appearance" id="apparence">
                 <!-- ==================== ARMURE ==================== -->
                 <div class="armor card">
-                    <h3>❖ ----- Armure Principale ----- ❖</h3>
+                    <h3>Armure principale</h3>
                     <table>
                         <tr>
                             <th>
@@ -225,18 +233,18 @@
                 </div>
                 <!-- ==================== DETAILS ==================== -->
                 <div class="details card">
-                    <h3>❖ ----- Apparence physique et personnalité ----- ❖</h3>
+                    <h3>Apparence physique et personnalité</h3>
                     <p>
-                        Muette, Neferti est une personne intimidante dont la seule présence rend nerveux même les guerriers les plus endurcis. Elle est stoïque et possède un visage de marbre qui ne trahit aucune émotion, deux yeux rouges perçants toisant le monde du regard sous l'ombre d'une vieille casquette Grand Jaggi usée. Elle a la peau mate et de longs cheveux noirs attachés en queue de cheval. Neferti ne s'exprime qu'au strict minimum, communiquant par des gestes subtiles quand la situation le demande.
+                        Muette, Neferti est une personne intimidante dont la seule présence rend nerveux même les guerriers les plus endurcis. Elle est stoïque et possède un visage de marbre qui ne trahit aucune émotion, deux yeux rouges perçants toisant le monde du regard sous l'ombre d'une vieille casquette Grand Jaggi usée. Elle a la peau mate et de longs cheveux noirs attachés en queue de cheval. Neferti ne s'exprime qu'au strict minimum, communiquant par des gestes subtils quand la situation le demande.
                     </p>
                     <p>
-                        Sa réputation la précède et, combinée à son armure sombre et son aura intimidante, en fait quelqu'un en marge de la société. Ca ne lui pose pas vraiment de problème, Neferti étant en réalité très introvertie et socialement inapte. Elle ne "comprend" pas vraiment les gens, mais protège farouchement ses proches. C'est une chasseuse compétente et professionnelle, bien que solitaire dans le monde communautaire de la chasse. 
+                        Sa réputation la précède et, combinée à son armure sombre et son aura intimidante, en fait quelqu'un en marge de la société. Ça ne lui pose pas vraiment de problème, Neferti étant en réalité très introvertie et socialement inapte. Elle ne "comprend" pas vraiment les gens, mais protège farouchement ses proches. C'est une chasseuse compétente et professionnelle, bien que solitaire dans le monde communautaire de la chasse.
                     </p>
                 </div>
             </div>
             <!-- ==================== BIO ==================== -->
-            <div class="bio">
-                <h3>❖ ----- Biographie ----- ❖</h3>
+            <div class="bio" id="biographie">
+                <h3>Biographie</h3>
                 <p>
                     Neferti a grandi à Dundorma, capitale historique de la Guilde des Chasseurs, au sein d’une famille nombreuse. Née muette et émotionnellement distante, elle rêvait de partir, d’être libre, de voir le monde. Un vieux Wyvérien connu sous le nom de "l’Ancien" lui enseigna les bases de la chasse alors qu'elle était encore jeune. Sous sa direction exigeante mais juste, elle rencontra Grauph l’Op, un héros Felyne resté à ses côtés depuis ce jour.
                 </p>
@@ -270,8 +278,8 @@
 
             </div>
             <!-- ==================== RELATIONS ==================== -->
-            <div class="relations">
-            <h3>❖ ----- Relations -----❖</h3>
+            <div class="relations" id="relations">
+            <h3>Relations</h3>
             <div class="relation-content">
                 <!-- Relation 1-->
                 <div class="relation">
@@ -369,8 +377,8 @@
             </div>
             </div>
             <!-- ==================== GALERIE ==================== -->
-            <div class="galery">
-            <h3>❖ ----- Galerie ----- ❖</h3>
+            <div class="galery" id="galerie">
+            <h3>Galerie</h3>
             <div class="galery-photo">
                 <a href = "../../../assets/images/oc-gallery/neferti/portrait.webp" target="_blank" rel="noopener">
                     <img src="../../../assets/images/oc-gallery/neferti/portrait.webp" alt="Illustration du personnage"/>
@@ -381,7 +389,7 @@
             </div>
             </div>
             <!-- ==================== ANECDOTE ==================== -->
-            <div class="anecdotes">
+            <div class="anecdotes" id="anecdotes">
                 <h3>Anecdotes</h3>
                 <ul>
                     <li>
@@ -402,7 +410,7 @@
                 </ul>
             </div>
             <!-- ==================== NOTE DE L'AUTEUR ==================== -->
-            <div class="bio">
+            <div class="bio" id="note-auteur">
                 <h3>Note de l'auteur</h3>
                 <p>
                     Neferti est l'un de mes personnages préférés.
@@ -427,7 +435,11 @@
         
 
         <!-- ==================== MUSIQUE ==================== -->
-        <section class="music-player">
+        <details class="music-player" open>
+            <summary class="music-player__toggle">
+                <span class="music-player__show">Musique</span>
+                <span class="music-player__hide">Masquer le lecteur</span>
+            </summary>
             <div class="yt-audio-trigger card"
                 data-youtube="https://www.youtube.com/watch?v=FnkTuHP9q3o"
                 tabindex="0"
@@ -436,7 +448,7 @@
                 <img src="../../../assets/images/oc-gallery/neferti/cover.jpg" alt="Cover" />
                 <p><a href="https://www.youtube.com/watch?v=FnkTuHP9q3o" target="_blank" rel="noopener">Helvegen (Live)<br><em>Wardruna and Aurora</em></a></p>
             </div>
-        </section>
+        </details>
         <section class="footer-note">
             <div>
                 <p>

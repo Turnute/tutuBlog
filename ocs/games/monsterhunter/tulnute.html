@@ -134,16 +134,24 @@
                     </div>
                 </div>
                 <!-- ==================== PHOTO ==================== -->
-                <div class="photo" style="top:5%">
+                <div class="photo">
                     <img src="../../../assets/images/oc-gallery/tulnute/art.png" alt="Illustration du personnage">
                     <p>Si ça ne marche pas du premier coup, utilise plus d'explosifs !</p>
                 </div>
             </div>
+            <nav class="mh-section-nav" aria-label="Sommaire de la fiche">
+                <a href="#apparence">Apparence et personnalité</a>
+                <a href="#biographie">Biographie</a>
+                <a href="#relations">Relations</a>
+                <a href="#galerie">Galerie</a>
+                <a href="#anecdotes">Anecdotes</a>
+                <a href="#note-auteur">Note de l'auteur</a>
+            </nav>
             <!-- ==================== APPARENCE ==================== -->
-            <div class="appearance">
+            <div class="appearance" id="apparence">
                 <!-- ==================== ARMURE ==================== -->
                 <div class="armor card">
-                    <h3>❖ ----- Armure Principale ----- ❖</h3>
+                    <h3>Armure principale</h3>
                     <table>
                         <tr>
                             <th>
@@ -209,16 +217,16 @@
                 </div>
                 <!-- ==================== DETAILS ==================== -->
                 <div class="details card">
-                    <h3>❖ ----- Apparence physique et personnalité ----- ❖</h3>
-                    <p>Instantanément reconnaissable à sa coupe disco violette, Tul'nute est un chasseur flamboyant qui laisse une certaine impression à chaque personne qui le rencontre. Adoré des enfants et redouté des parents, c'est une mauvaise influence naïve et chaotique. Tul'nute peut être décrit comme étant brave mais simple d'esprit, ou encore indomptable mais spectaculairement malchanceux. Il n'en reste pas moins infiniment débrouillard, sachant tourner chaque mauvaise situation en sa faveur d'une manière ou d'une autre. Tul'nute préfère les paris explosifs et le chaos qui en met plein la vue aux techniques de chasse "normales" (barbantes) et "sans risques" (sans intérêt).</p>
+                    <h3>Apparence physique et personnalité</h3>
+                    <p>Instantanément reconnaissable à sa coupe disco violette, Tul'nute est un chasseur flamboyant qui ne laisse personne indifférent. Adoré des enfants et redouté des parents, c'est une mauvaise influence naïve et chaotique. Tul'nute peut être décrit comme étant brave mais simple d'esprit, ou encore indomptable mais spectaculairement malchanceux. Il n'en reste pas moins infiniment débrouillard, sachant tourner chaque mauvaise situation en sa faveur d'une manière ou d'une autre. Tul'nute préfère les paris explosifs et le chaos qui en met plein la vue aux techniques de chasse "normales" (barbantes) et "sans risques" (sans intérêt).</p>
                     <p>
                         En plus de sa coupe de cheveux signature, Tul'nute porte une fine moustache et un bouc violets assortis. Il alterne plusieurs armures, préférant des équipements où il est facile de bouger rapidement pour fuir un monstre enragé. De temps à autre, il n'est pas rare de le voir chasser en portant un set en Chameleos Éveillé, ou simplement revenir sur son armure traditionnelle de Bherna quand il se sent nostalgique.
                     </p>
                 </div>
             </div>
             <!-- ==================== BIO ==================== -->
-            <div class="bio">
-                <h3>❖ ----- Biographie ----- ❖</h3>
+            <div class="bio" id="biographie">
+                <h3>Biographie</h3>
                 <p>
                     Né sur les quais de Moga, un petit village de pêcheurs rattaché à une île déserte, Tul'nute Rhyis a grandi en idolâtrant un père qu’il connaissait à peine. Élevé par sa mère aimante et par tout le village, Tul’nute se fixa pour objectif de devenir le genre de légende qu’il imaginait son père être : voyager, aider les gens et inscrire son nom dans l’Histoire.
                 </p>
@@ -236,8 +244,8 @@
                 </p>
             </div>
             <!-- ==================== RELATIONS ==================== -->
-            <div class="relations">
-            <h3>❖ ----- Relations -----❖</h3>
+            <div class="relations" id="relations">
+            <h3>Relations</h3>
             <div class="relation-content">
                 <!-- Relation 1-->
                 <div class="relation">
@@ -272,8 +280,8 @@
             </div>
             </div>
             <!-- ==================== GALERIE ==================== -->
-            <div class="galery">
-            <h3>❖ ----- Galerie ----- ❖</h3>
+            <div class="galery" id="galerie">
+            <h3>Galerie</h3>
             <div class="galery-photo">
                 <a href = "../../../assets/images/oc-gallery/tulnute/art.png" target="_blank" rel="noopener">
                     <img src="../../../assets/images/oc-gallery/tulnute/art.png" alt=""/>
@@ -310,7 +318,7 @@
             </div>
             </div>
             <!-- ==================== ANECDOTE ==================== -->
-            <div class="anecdotes">
+            <div class="anecdotes" id="anecdotes">
                 <h3>Anecdotes</h3>
                 <ul>
                     <li>
@@ -328,7 +336,7 @@
                 </ul>
             </div>
             <!-- ==================== NOTE DE L'AUTEUR ==================== -->
-            <div class="bio">
+            <div class="bio" id="note-auteur">
                 <h3>Note de l'auteur</h3>
                 <p>
                     Un de mes tous premiers personnages, le légendaire Tul'nute Rhyis date de ma découverte de la licence Monster Hunter.
@@ -353,7 +361,11 @@
         
 
         <!-- ==================== MUSIQUE ==================== -->
-        <section class="music-player">
+        <details class="music-player" open>
+            <summary class="music-player__toggle">
+                <span class="music-player__show">Musique</span>
+                <span class="music-player__hide">Masquer le lecteur</span>
+            </summary>
             <div class="yt-audio-trigger card"
                 data-youtube="https://www.youtube.com/watch?v=4cn_woPvjQI"
                 tabindex="0"
@@ -362,7 +374,7 @@
                 <img src="../../../assets/images/oc-gallery/tulnute/cover.jpg" alt="Cover" />
                 <p><a href="https://www.youtube.com/watch?v=4cn_woPvjQI" target="_blank" rel="noopener">Black Betty<br><em>Ram Jam</em></a></p>
             </div>
-        </section>
+        </details>
         <section class="footer-note">
             <div>
                 <p>

@@ -336,15 +336,12 @@ aside.sidebar {
    ========================================================= */
 
 /*
-  Logique :
-  - l'infobox flotte à droite
-  - .lead réserve explicitement sa place avec un margin-right
-  - ainsi intro / note / quote / sommaire restent bien à gauche
-  - puis les sections suivantes peuvent continuer à s'enrouler
-    autour du float tant qu'elles n'en dépassent pas la hauteur
+  L'infobox flotte à droite. Les paragraphes s'enroulent autour d'elle
+  puis reprennent toute la largeur dès que le float est dépassé.
+  Les cartes et titres restent des blocs autonomes à côté du float.
 */
 
-.infobox-float {
+.infobox.infobox-float {
   position: relative;
   z-index: 2;
   float: right;
@@ -352,25 +349,15 @@ aside.sidebar {
   margin: 0 0 1.25rem var(--infobox-gap);
 }
 
-.infobox-float::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  bottom: -1px;
-  left: calc(-1 * var(--infobox-gap));
-  width: var(--infobox-gap);
-  background: var(--page);
-  pointer-events: none;
-}
-
 .lead {
-  margin-right: calc(var(--infobox-width) + var(--infobox-gap));
+  margin-right: 0;
 }
 
-/* Sécurise les blocs à fond/bordure près du float */
+/* Ces cartes ne doivent pas passer sous l'infobox. */
 .notice,
 .quote-box,
-.toc {
+.toc,
+.section-title {
   display: flow-root;
   position: relative;
   z-index: 0;
@@ -405,8 +392,9 @@ aside.sidebar {
 }
 
 .lead .toc {
-  width: min(100%, 32rem);
-  margin: 18px auto 0;
+  width: auto;
+  max-width: 32rem;
+  margin: 18px 0 0;
   border-radius: 14px;
 }
 
@@ -607,6 +595,15 @@ aside.sidebar {
   margin-top: 26px;
 }
 
+/* Les grandes grilles restent sur la pleine largeur, sous la fiche rapide. */
+#team,
+#relations,
+#gallery,
+#trivia,
+#refs {
+  clear: both;
+}
+
 .section-title {
   margin: 0 0 14px;
   padding-bottom: 5px;
@@ -665,10 +662,14 @@ aside.sidebar {
 }
 
 .data-card {
+  min-width: 0;
   padding: 12px 14px;
   background: #fcfcfd;
   border: 1px solid #d8dfe6;
-  margin-right: 1rem;
+}
+
+#appearance .columns-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
 }
 
 .data-card h3 {
@@ -953,21 +954,18 @@ aside.sidebar {
 }
 
 @media (max-width: 980px) {
-  .infobox-float {
+  .infobox.infobox-float {
     float: none;
     width: 100%;
     margin: 1rem 0;
-  }
-
-  .lead {
-    margin-right: 0;
   }
 }
 
 @media (max-width: 900px) {
   .columns-2,
   .team-grid,
-  .gallery-grid {
+  .gallery-grid,
+  #appearance .columns-2 {
     grid-template-columns: 1fr;
   }
 
@@ -1003,7 +1001,8 @@ aside.sidebar {
 #personality .traits-grid {
   display: grid;
   justify-content: center;
-  grid-template-columns: repeat(3, minmax(160px, 200px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  max-width: 720px;
   gap: 0.75rem;
   margin-top: 1rem;
 }

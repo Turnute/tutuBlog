@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Onglets indépendants par section
   document.querySelectorAll(".tab-btn").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.classList.contains("active")));
     button.addEventListener("click", () => {
       const section = button.closest(".section");
       const tab = button.dataset.tab;
@@ -26,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       section.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
       });
 
       section.querySelectorAll(".tab-panel").forEach((panel) => {
@@ -33,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
 
       const target = section.querySelector(
         `.tab-panel[data-panel="${tab}"]`
@@ -57,8 +60,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Mobile : afficher/masquer la sidebar
   if (sidebarToggle) {
+    sidebarToggle.setAttribute("aria-expanded", String(document.body.classList.contains("show-sidebar")));
     sidebarToggle.addEventListener("click", () => {
       document.body.classList.toggle("show-sidebar");
+      sidebarToggle.setAttribute("aria-expanded", String(document.body.classList.contains("show-sidebar")));
       sidebarToggle.textContent = document.body.classList.contains("show-sidebar")
         ? "Masquer la barre latérale"
         : "Afficher la barre latérale";

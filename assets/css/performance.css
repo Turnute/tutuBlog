@@ -76,7 +76,10 @@ body[data-global-header-style="ttrpg"] .ttrpg-dossier::before {
     .splat-gallery-section,
     body[data-global-header-style="ttrpg"] .section,
     body[data-global-header-style="ttrpg"] .ttrpg-gallery,
-    body[data-global-header-style="pokewiki"] .section {
+    /* Les trois premières sections restent dans le flux de l'infobox.
+       content-visibility crée un contexte de mise en page isolé qui
+       empêcherait leurs paragraphes de s'étendre après le flottant. */
+    body[data-global-header-style="pokewiki"] .section:not(#personality):not(#appearance):not(#bio) {
         content-visibility: auto;
         contain-intrinsic-size: auto 560px;
     }
