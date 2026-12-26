@@ -12,7 +12,7 @@
     const date = document.getElementById("game-date");
     const genre = document.getElementById("game-genre");
     const description = document.getElementById("game-description");
-    const link = document.getElementById("game-link");
+    const links = document.getElementById("game-links");
     const railPrevious = document.querySelector(".game-picker__scroll--previous");
     const railNext = document.querySelector(".game-picker__scroll--next");
 
@@ -128,7 +128,19 @@
         date.dateTime = game.date;
         genre.textContent = game.genre;
         description.textContent = game.description;
-        link.href = game.link;
+        const gameLinks = game.links ?? [
+            { label: "Découvrir le jeu", url: game.link }
+        ];
+
+        links.innerHTML = gameLinks.map(item => `
+            <a class="game-info__link"
+            href="${item.url}"
+            target="_blank"
+            rel="noopener noreferrer">
+                <span>${item.label}</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+        `).join("");
         detail.setAttribute("aria-labelledby", `game-tab-${game.id}`);
         renderMedia();
 

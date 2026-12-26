@@ -6,6 +6,28 @@
  */
 window.GAMES_DATA = [
     {
+        id: "polyfold",
+        title: "Polyfold",
+        date: "2026-2027",
+        status: "Prototype étudiant",
+        genre: "Puzzle 3D",
+        description: "Un jeu de réflexion spatiale dans lequel le joueur doit déplier les faces d'un polycube pour obtenir un patron en deux dimensions, sans superposition. Un projet universitaire réalisé en équipe sous Godot.",
+        links: [
+            {
+                label: "Jouer en ligne",
+                url: "https://turnute.github.io/PolyFold/"
+            },
+            {
+                label: "Télécharger sur GitHub",
+                url: "https://github.com/Turnute/PolyFold/releases/latest"
+            }
+        ],
+        icon: "../assets/images/games/polyfold-card.png",
+        media: [
+            { type: "image", src: "../assets/images/games/polyfold-01.png", alt: "Capture d'écran du jeu Polyfold" }
+        ]
+    },
+    {
         id: "dimanche-aprem",
         title: "Dimanche Après-Midi",
         date: "2025",

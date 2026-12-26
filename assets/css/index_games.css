@@ -604,3 +604,13 @@
 .game-media__video-fallback:hover {
     background: rgba(50, 27, 94, 0.94);
 }
+
+.game-info__links {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: auto;
+}
+
+.game-info__links .game-info__link {
+    margin-top: 0;
+}
