@@ -1,124 +1,573 @@
-/* Main frame */
-.works-page .works-content {
-    width: calc(100% - 2rem);
-    max-width: 1000px;
+/* Écrits — styles de la bibliothèque et des fiches de lecture.
+   Le reste du site conserve ses styles et son bandeau communs. */
+.works-page {
+    --works-ink: #321527;
+    --works-text: #fff6f0;
+    --works-muted: #e2bdc7;
+    --works-panel: #29151e;
+    --works-line: rgba(245, 204, 214, .23);
+    --works-accent: #ffd1d6;
+    --works-accent-hover: #ffe2e5;
+    --works-accent-ink: #491624;
+    --works-serif: Georgia, "Times New Roman", serif;
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2.5rem 0 4rem;
+    color: var(--works-ink);
 }
 
-/* Section links */
-.works-page .works-menu {
+.works-page h1,
+.works-page h2,
+.works-page h3 {
+    font-family: var(--works-serif);
+    font-weight: 700;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.works-page a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Index de la bibliothèque */
+.works-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-bottom: 2.15rem;
+    padding: 0 .25rem;
+}
+
+.works-heading h1 {
+    margin: 0 0 .45rem;
+    font-size: clamp(2.6rem, 7vw, 4.7rem);
+    letter-spacing: -.055em;
+}
+
+.works-heading p {
+    margin: 0;
+    font-size: clamp(.95rem, 2.5vw, 1.12rem);
+    font-weight: 650;
+}
+
+.works-menu {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: .55rem;
 }
 
-.works-page a {
-    color: #ffc6cd;
-}
-
-/* Page sections */
-.works-page section {
-    margin-top: 2rem;
-    scroll-margin-top: 12rem;
-}
-
-/* Fiction grid */
-.works-page .works-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-/* Individual cards */
-.works-page .work-card {
-    padding: 1.25rem;
-    border: 1px solid #806b74;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
-.works-page .work-card h3 {
-    margin-top: 0;
-}
-
-.works-page .work-card p {
-    margin: 0.75rem 0;
-}
-
-.works-page .work-meta {
-    color: #d9b5bf;
-    font-size: 0.9rem;
-}
-
-/* Narrow screens */
-@media (max-width: 650px) {
-    .works-page .works-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.works-page .work-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.works-page > .works-content {
-    margin: 2rem auto;
-}
-
-.works-page .works-intro {
-    color: #dddddd;
-}
-
-/* Story page */
-.works-page .work-detail {
-    max-width: 800px;
-}
-
-/* Tags */
-.works-page .work-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0;
-}
-
-.works-page .work-tags li {
-    padding: 0.25rem 0.7rem;
-    border: 1px solid #806b74;
+.works-menu a {
+    padding: .65rem .95rem;
+    border: 1px solid rgba(255,255,255,.5);
     border-radius: 999px;
-    font-size: 0.9rem;
-}
-
-/* Reading options */
-.works-page .work-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.works-page .work-button,
-.works-page .work-unavailable {
-    display: inline-block;
-    padding: 0.65rem 1rem;
-    border: 1px solid #806b74;
-    border-radius: 6px;
-}
-
-.works-page .work-button {
-    color: white;
-    background-color: #6b1728;
+    background: #351824;
+    color: #fff3f4;
+    font-size: .9rem;
+    font-weight: 700;
     text-decoration: none;
 }
 
-.works-page .work-button:hover {
-    background-color: #872137;
+.works-menu a:hover {
+    background: #642b41;
 }
 
-.works-page .work-unavailable {
-    color: #bbbbbb;
-    background-color: rgba(255, 255, 255, 0.04);
+.works-section {
+    min-width: 0;
+    scroll-margin-top: 115px;
+}
+
+.works-section__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    margin: 0 0 .95rem;
+    padding: 0 .25rem;
+}
+
+.works-section__heading h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+    letter-spacing: -.035em;
+}
+
+.works-section__heading p {
+    max-width: 38rem;
+    margin: 0;
+    font-size: .93rem;
+    line-height: 1.5;
+    font-weight: 550;
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.work-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--works-line);
+    border-radius: 15px;
+    background: var(--works-panel);
+    box-shadow: 0 0 0 3px rgba(27,11,26,.54), 0 12px 26px rgba(18,9,23,.22);
+    color: var(--works-text);
+}
+
+.work-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0;
+    padding: 1.3rem;
+}
+
+.work-card h3 {
+    margin: 0;
+    font-size: clamp(1.45rem, 3vw, 1.95rem);
+    letter-spacing: -.025em;
+}
+
+.work-card__body p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.work-meta,
+.work-format,
+.work-credits {
+    color: var(--works-muted);
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.work-meta {
+    letter-spacing: .015em;
+}
+
+.work-format {
+    font-size: .8rem;
+}
+
+.work-summary {
+    color: #f5e1e4;
+}
+
+/* Les images proviennent des portraits existants des OCs. */
+.work-theme--scarlet { --work-art-light: #8e3b51; --work-art-dark: #311a31; }
+.work-theme--wilds   { --work-art-light: #7d613c; --work-art-dark: #352b23; }
+.work-theme--lumiose { --work-art-light: #5d486e; --work-art-dark: #241e39; }
+.work-theme--alice   { --work-art-light: #35666a; --work-art-dark: #15292f; }
+
+.work-art {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    background: radial-gradient(ellipse at 50% 35%, var(--work-art-light, #77354c), var(--work-art-dark, #29151e) 90%);
+}
+
+.work-fiction .work-art {
+    height: 190px;
+    padding: 1rem;
+    border-bottom: 1px solid var(--works-line);
+}
+
+.work-art img {
+    display: block;
+    width: 100%;
+    max-width: 178px;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,.32));
+}
+
+/* Le récit long ouvre la galerie. */
+.work-fiction--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(240px, .75fr) minmax(0, 1.35fr);
+    min-height: 272px;
+    background: linear-gradient(110deg, #321923, #26121c 75%);
+}
+
+.work-fiction--featured .work-art {
+    height: auto;
+    min-height: 250px;
+    padding: 1.4rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--works-line);
+}
+
+.work-fiction--featured .work-art img {
+    max-width: 255px;
+    max-height: 255px;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.work-fiction--featured .work-card__body {
+    justify-content: center;
+    padding: clamp(1.4rem, 3vw, 2.3rem);
+    gap: .8rem;
+}
+
+.work-fiction--featured h3 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    max-width: 22ch;
+}
+
+.work-fiction--featured .work-summary {
+    max-width: 57ch;
+    font-size: 1.06rem;
+}
+
+/* Liens et boutons */
+.work-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin-top: auto;
+    padding-top: .5rem;
+}
+
+.work-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 41px;
+    padding: .65rem .85rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--works-accent);
+    color: var(--works-accent-ink);
+    font-size: .86rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+}
+
+.work-button:hover {
+    background: var(--works-accent-hover);
+}
+
+.work-button--secondary {
+    background: transparent;
+    border-color: var(--works-line);
+    color: var(--works-text);
+}
+
+.work-button--secondary:hover {
+    background: rgba(255,255,255,.1);
+}
+
+.work-link,
+.work-back {
+    color: var(--works-accent);
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.work-link:hover,
+.work-back:hover {
+    text-decoration: underline;
+}
+
+/* Univers et analyses */
+.works-collections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2.45rem;
+}
+
+/* Ajouter un article .work-project : la grille s'adapte automatiquement. */
+.works-project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 1.15rem;
+    align-items: stretch;
+}
+
+.work-project {
+    flex: 1;
+    border-top: 3px solid #be8393;
+}
+
+.work-project .work-card__body {
+    padding: clamp(1.2rem, 3vw, 1.5rem);
+}
+
+/* Fiches de fiction */
+.story-page {
+    width: min(900px, calc(100% - 2rem));
+}
+
+.work-detail {
+    overflow: hidden;
+    border: 1px solid var(--works-line);
+    border-radius: 18px;
+    background: var(--works-panel);
+    color: var(--works-text);
+    box-shadow: 0 0 0 4px rgba(27,11,26,.54), 0 16px 36px rgba(18,9,23,.24);
+}
+
+.work-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 1.25rem clamp(1rem, 4vw, 2rem);
+}
+
+.work-detail__hero {
+    display: grid;
+    grid-template-columns: minmax(185px, .72fr) minmax(0, 1.3fr);
+    gap: clamp(1.25rem, 4vw, 2rem);
+    padding: 0 clamp(1rem, 4vw, 2rem) 2rem;
+    align-items: center;
+}
+
+.work-detail__hero .work-art {
+    aspect-ratio: 1;
+    padding: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--works-line);
+    border-radius: 12px;
+}
+
+.work-detail__hero .work-art img {
+    max-width: 255px;
+    height: 100%;
+}
+
+.work-detail__intro {
+    min-width: 0;
+}
+
+.work-detail__intro h1 {
+    margin: .55rem 0 1rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: -.04em;
+}
+
+.work-detail__intro .work-meta {
+    margin: 0;
+}
+
+.work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin: 0 0 .9rem;
+    padding: 0;
+    list-style: none;
+}
+
+.work-tags li {
+    padding: .3rem .6rem;
+    border: 1px solid var(--works-line);
+    border-radius: 999px;
+    color: var(--works-muted);
+    line-height: 1.35;
+    font-size: .82rem;
+}
+
+.work-oc {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.work-detail__section {
+    padding: 2rem clamp(1.3rem, 6vw, 3.25rem) 2.5rem;
+    border-top: 1px solid var(--works-line);
+    background-color: #f5e8e2;
+    color: #362029;
+}
+
+.work-detail__section h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+}
+
+.work-synopsis {
+    max-width: 68ch;
+    font-family: var(--works-serif);
+    font-size: clamp(1.04rem, 2.2vw, 1.16rem);
+    line-height: 1.75;
+}
+
+.work-synopsis p {
+    margin: 0 0 1rem;
+}
+
+.work-synopsis p:last-child {
+    margin-bottom: 0;
+}
+
+.work-synopsis hr {
+    width: 3rem;
+    height: 1px;
+    margin: 1.4rem 0;
+    border: 0;
+    background: #a77a83;
+}
+
+/* Responsive : des colonnes explicites, sans minimum intrinsèque excessif. */
+@media (max-width: 900px) {
+    .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-fiction--featured {
+        grid-template-columns: minmax(200px, .7fr) minmax(0, 1.15fr);
+    }
+
+    .works-section {
+        scroll-margin-top: 164px;
+    }
+}
+
+@media (max-width: 650px) {
+    .works-page,
+    .story-page {
+        width: calc(100% - 1.5rem);
+        padding-top: 1.6rem;
+    }
+
+    .works-heading {
+        margin-bottom: 1.6rem;
+    }
+
+    .works-grid,
+    .works-collections,
+    .work-fiction--featured,
+    .work-detail__hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .work-fiction--featured .work-art {
+        min-height: 0;
+        height: 220px;
+        border-right: 0;
+        border-bottom: 1px solid var(--works-line);
+    }
+
+    .work-fiction--featured .work-art img {
+        height: 100%;
+        max-height: 190px;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .work-fiction:not(.work-fiction--featured) .work-art {
+        height: 180px;
+    }
+
+    .work-card__body {
+        padding: 1.15rem;
+    }
+
+    .works-collections {
+        margin-top: 2rem;
+        gap: 1.65rem;
+    }
+
+    .work-detail__hero {
+        gap: 1.15rem;
+        padding-bottom: 1.4rem;
+    }
+
+    .work-detail__hero .work-art {
+        width: min(100%, 220px);
+    }
+
+    .work-detail__section {
+        padding: 1.5rem 1.2rem 1.8rem;
+    }
+}
+
+@media (max-width: 370px) {
+    .works-menu a {
+        font-size: .82rem;
+        padding-inline: .7rem;
+    }
+
+    .work-actions {
+        gap: .55rem;
+    }
+}
+
+/* Entrée YsHekAye : une introduction et des accès directs au lore. */
+.work-world {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    background: linear-gradient(117deg, #32232c, #241f2b 82%);
+    border-top-color: #bda782;
+}
+.work-world__intro {
+    justify-content: center;
+}
+.work-world__intro h3 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+}
+.work-world__intro > p:not(.work-meta) {
+    max-width: 53ch;
+}
+.work-world__links {
+    display: grid;
+    align-content: center;
+    gap: .6rem;
+    padding: clamp(1rem, 3vw, 1.45rem);
+    border-left: 1px solid var(--works-line);
+    background: rgba(0,0,0,.15);
+}
+.work-world__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+    min-width: 0;
+    padding: .8rem 1rem;
+    border: 1px solid rgba(235,209,187,.21);
+    border-radius: 9px;
+    color: #ffe9d5;
+    text-decoration: none;
+    line-height: 1.35;
+}
+.work-world__link:hover {
+    background: rgba(255,235,219,.1);
+    border-color: #c9ab91;
+}
+.work-world__link strong, .work-world__link small {
+    display: block;
+}
+.work-world__link strong {
+    font-size: .99rem;
+}
+.work-world__link small {
+    color: #e0cbd2;
+    margin-top: .25rem;
+    font-size: .81rem;
+}
+@media (max-width: 650px) {
+    .work-world { grid-template-columns: minmax(0, 1fr); }
+    .work-world__links {
+        border-left: 0;
+        border-top: 1px solid var(--works-line);
+        padding: 1rem;
+    }
 }

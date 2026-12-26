@@ -3,25 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'Atelier des Rêves</title>
-
+    <title>Mes écrits | L'Atelier des Rêves</title>
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/index.css">
     <link rel="stylesheet" href="../assets/css/looping_bg.css">
-    <link rel="stylesheet" href="../assets/css/responsive.css" />
-    <link rel="stylesheet" href="../assets/css/works.css" />
-
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/works.css">
     <link rel="icon" type="image/png" href="../assets/images/pfp.png">
 </head>
-
-<body data-nav-theme="works" data-site-logo="">
+<body data-nav-theme="works" data-site-logo="" data-current-page="works">
     <div id="site-header"></div>
-
-    <main class="page-content works-page">
-        <header class="cadre works-content">
-            <h1>Mes écrits</h1>
-            <p>Histoires, univers et réflexions.</p>
-
+    <main class="page-content works-page works-library">
+        <header class="works-heading">
+            <div>
+                <h1>Mes écrits</h1>
+                <p>Histoires, univers et réflexions.</p>
+            </div>
             <nav class="works-menu" aria-label="Dans cette page">
                 <a href="#fictions">Fictions</a>
                 <a href="#univers">Univers</a>
@@ -29,131 +26,133 @@
             </nav>
         </header>
 
-        <section id="fictions" class="cadre works-content">
-            <h2>Fictions</h2>
-
-            <p class="works-intro">
-                Des histoires dans les univers que j'aime, à travers leurs personnages
-                et ceux que j'y imagine.
-            </p>
-
+        <section id="fictions" class="works-section" aria-labelledby="fictions-title">
+            <div class="works-section__heading">
+                <h2 id="fictions-title">Fictions</h2>
+                <p>Des histoires dans les univers que j'aime, à travers leurs personnages et ceux que j'y imagine.</p>
+            </div>
             <div class="works-grid">
-                <article class="work-card">
-                    <p class="work-meta">Pokémon Écarlate, Récit long</p>
-                    
-                    <h3>Ghosts of a Scarlet Past</h3>
-
-                    <p>
-                        La région est sauvée, l'histoire est terminée. Pour Juliana,
-                        le retour à la normale se fait attendre.
-                    </p>
-
-                    <a href="./fictions/ghosts-of-a-scarlet-past.html">
-                        Découvrir le récit
-                    </a>
+                <article class="work-card work-fiction work-fiction--featured work-theme--scarlet">
+                    <div class="work-art">
+                        <img src="../assets/images/oc-icons/juliana.webp" alt="" width="240" height="240" fetchpriority="high" decoding="async">
+                    </div>
+                    <div class="work-card__body">
+                        <p class="work-meta">Pokémon Écarlate (2024-2025)</p>
+                        <h3 lang="en">Ghosts of a Scarlet Past</h3>
+                        <p class="work-format">Récit long en anglais</p>
+                        <p class="work-summary">La région est sauvée, l&#x27;histoire est terminée. Pour Juliana, le retour à la normale se fait attendre.</p>
+                        <div class="work-actions">
+                            <a class="work-button" href="https://archiveofourown.org/works/69257296/chapters/179537561" target="_blank" rel="noopener noreferrer">Lire sur AO3 <span aria-hidden="true">↗</span></a>
+                            <a class="work-button work-button--secondary" href="../assets/documents/fictions/ghosts-of-a-scarlet-past.pdf">PDF</a>
+                            <a class="work-link" href="../ocs/games/pokemon/juliana.html">Découvrir Juliana <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="work-card">
-                    <p class="work-meta">Monster Hunter Wilds</p>
-                    
-                    <h3>I've Got News From the Others!</h3>
-
-                    <p>
-                        Vendredi chasse pour faire taire ses fantômes.
-                        Nata imite son héroïne pour tenter d'enterrer les siens.
-                    </p>
-
-                    <a href="./fictions/news-from-the-others.html">
-                        Découvrir le récit
-                    </a>
+                <article class="work-card work-fiction work-theme--wilds">
+                    <div class="work-art">
+                        <img src="../assets/images/oc-icons/vendredi.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+                    </div>
+                    <div class="work-card__body">
+                        <p class="work-meta">Monster Hunter Wilds (2025)</p>
+                        <h3 lang="en">I&#x27;ve Got News From the Others!</h3>
+                        <p class="work-format">Fiction en anglais</p>
+                        <p class="work-summary">Vendredi chasse pour faire taire ses fantômes. Nata imite son héroïne pour tenter d&#x27;enterrer les siens.</p>
+                        <div class="work-actions">
+                            <a class="work-button" href="https://archiveofourown.org/works/73162661/chapters/190667046" target="_blank" rel="noopener noreferrer">Lire sur AO3 <span aria-hidden="true">↗</span></a>
+                            <a class="work-button work-button--secondary" href="../assets/documents/fictions/news-from-the-others.pdf">PDF</a>
+                            <a class="work-link" href="../ocs/games/monsterhunter/vendredi.html">Découvrir Vendredi <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="work-card">
-                    <p class="work-meta">Pokémon Légendes Z-A, One-Shot</p>
-                    
-                    <h3>At the Edge of Lumiose's Lights</h3>
-
-                    <p>
-                        L'Hôtel Z célebre avec la ville son sauvetage miraculeux.
-                        Morgane, la concierge, monte sur le toit pour prendre l'air.
-                    </p>
-
-                    <a href="./fictions/lumiose-lights.html">
-                        Découvrir le récit
-                    </a>
+                <article class="work-card work-fiction work-theme--lumiose">
+                    <div class="work-art">
+                        <img src="../assets/images/oc-icons/morgane.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+                    </div>
+                    <div class="work-card__body">
+                        <p class="work-meta">Pokémon Légendes Z-A (2026)</p>
+                        <h3 lang="en">At the Edge of Lumiose&#x27;s Lights</h3>
+                        <p class="work-format">One-shot en anglais</p>
+                        <p class="work-summary">L&#x27;Hôtel Z célèbre avec la ville son sauvetage miraculeux. Morgane, la concierge, monte sur le toit pour prendre l&#x27;air.</p>
+                        <div class="work-actions">
+                            <a class="work-button" href="https://archiveofourown.org/works/81654596" target="_blank" rel="noopener noreferrer">Lire sur AO3 <span aria-hidden="true">↗</span></a>
+                            <a class="work-button work-button--secondary" href="../assets/documents/fictions/lumiose-lights.pdf">PDF</a>
+                            <a class="work-link" href="../ocs/games/pokemon/morgane.html">Découvrir Morgane <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
                 </article>
-
-                <article class="work-card">
-                    <p class="work-meta">Minecraft, Dark-Fantasy, WIP</p>
-                    
-                    <h3>The Dead Don't Feast</h3>
-
-                    <p>
-                        La sorcière est morte. Alice l'enterre sous la lumière de la lune.
-                        Au lever du jour, on lui demande un miracle.
-                    </p>
-
-                    <a href="./fictions/the-dead-dont-feast.html">
-                        Découvrir le récit
-                    </a>
+                <article class="work-card work-fiction work-theme--alice">
+                    <div class="work-art">
+                        <img src="../assets/images/oc-icons/alice.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+                    </div>
+                    <div class="work-card__body">
+                        <p class="work-meta">Minecraft (2026)</p>
+                        <h3 lang="en">The Dead Don&#x27;t Feast</h3>
+                        <p class="work-format">Dark fantasy en anglais, en cours</p>
+                        <p class="work-summary">La sorcière est morte. Alice l&#x27;enterre sous la lumière de la lune. Au lever du jour, on lui demande un miracle.</p>
+                        <div class="work-actions">
+                            <a class="work-button" href="https://archiveofourown.org/works/82978376/chapters/218497006" target="_blank" rel="noopener noreferrer">Lire sur AO3 <span aria-hidden="true">↗</span></a>
+                            <a class="work-button work-button--secondary" href="../assets/documents/fictions/the-dead-dont-feast.pdf">PDF</a>
+                            <a class="work-link" href="../ocs/games/alice.html">Découvrir Alice <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
                 </article>
-
-
+            </div>
         </section>
 
-        <section id="univers" class="cadre works-content">
-            <h2>Univers</h2>
+        <div class="works-collections">
+            <section id="univers" class="works-section" aria-labelledby="univers-title">
+                <div class="works-section__heading">
+                    <h2 id="univers-title">Univers</h2>
+                </div>
+                <div class="works-project-grid">
+                    <!-- Pour ajouter une entrée, dupliquer un article .work-project. -->
+                    <article class="work-card work-project work-world">
+                        <div class="work-card__body work-world__intro">
+                            <p class="work-meta">Univers original de fantasy</p>
+                            <h3>YsHekAye</h3>
+                            <p>Des fragments de mondes, leurs peuples et leurs civilisations se retrouvent transportés en Nébula, sans chemin de retour. Il leur faut désormais apprendre à y vivre ensemble.</p>
+                            <div class="work-actions">
+                                <a class="work-button" href="./yshekaye/index.html">Explorer Nébula <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                        <div class="work-world__links">
+                            <a class="work-world__link" href="./yshekaye/index.html#nations">
+                                <span><strong>Le monde et ses nations</strong><small>Les glissements, les peuples et les forces qui les opposent.</small></span><span aria-hidden="true">→</span>
+                            </a>
+                            <a class="work-world__link" href="./yshekaye/index.html#origines">
+                                <span><strong>Mythes et origines</strong><small>Les divinités, l'ancien Nébula et la boue noire.</small></span><span aria-hidden="true">→</span>
+                            </a>
+                            <a class="work-world__link" href="./yshekaye/index.html#personnages">
+                                <span><strong>Les personnages</strong><small>Agenor Severos et Ménat Redgraven.</small></span><span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-            <p class="works-intro">
-                Des mondes imaginés pour accueillir des histoires,
-                des personnages et des aventures à partager.
-            </p>
-
-            <article class="work-card">                  
-                <h3>YsHekAye</h3>
-
-                <p>
-                    Des peuples et des morceaux d’autres mondes se retrouvent transportés en Nébula, sans chemin de retour.<br>
-                    Il faut maintenant y vivre ensemble.
-                </p>
-            </article>
-        </section>
-
-        <section id="analyses" class="cadre works-content">
-            <h2>Analyses et game design</h2>
-
-            <p class="works-intro">
-                Des travaux et réflexions en tous genre.
-            </p>
-
-            <article class="work-card">                  
-                <h3>Étude de genre : Tactical RPG</h3>
-
-                <p>
-                    Travail étudiant. Une étude de l'histoire
-                    et des mécaniques du Tactical RPG.
-                </p>
-
-                <p class="work-meta">
-                    Vincent Tourenne &amp; Alessandro Ughi, Artline, 2023–2024
-                </p>
-
-                <p class="work-actions">
-                    <a href="../assets/documents/etude-tactical-rpg.pdf">
-                        Consulter l’étude (PDF)
-                    </a>
-
-                    <a href="../assets/documents/etude-tactical-rpg.pdf" download>
-                        Télécharger le PDF
-                    </a>
-                </p>
-
-                </article>
-        </section>
-
+            <section id="analyses" class="works-section" aria-labelledby="analyses-title">
+                <div class="works-section__heading">
+                    <h2 id="analyses-title">Analyses et game design</h2>
+                </div>
+                <div class="works-project-grid">
+                    <!-- Pour ajouter une entrée, dupliquer un article .work-project. -->
+                    <article class="work-card work-project">
+                        <div class="work-card__body">
+                            <p class="work-meta">Travail étudiant (2023-2024)</p>
+                            <h3>Étude de genre : Tactical RPG</h3>
+                            <p>Une étude de l'histoire et des mécaniques du Tactical RPG.</p>
+                            <p class="work-credits">Vincent Tourenne &amp; Alessandro Ughi, Artline</p>
+                            <div class="work-actions">
+                                <a class="work-button" href="../assets/documents/etude-tactical-rpg.pdf">Consulter l'étude (PDF)</a>
+                                <a class="work-button work-button--secondary" href="../assets/documents/etude-tactical-rpg.pdf" download>Télécharger</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
     </main>
-
-    <footer class="social-links">
+<footer class="social-links">
         <a href="https://github.com/Turnute" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <i class="fa-brands fa-github"></i>
         </a>
@@ -163,11 +162,13 @@
         <a href="https://www.youtube.com/@Turnute" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
             <i class="fa-brands fa-youtube"></i>
         </a>
-        <a href="mailto:vincent.tourenne@gmail.com?subject=Contact%20-%20Atelier%20des%20Rêves" aria-label="Me contacter par mail">
+        <a href="mailto:vincent.tourenne@gmail.com?subject=Contact%20-%20Atelier%20des%20R%C3%AAves" aria-label="Me contacter par mail">
             <i class="fa-solid fa-envelope"></i>
         </a>
     </footer>
 
+
+    
 
     <script src="../assets/js/header.js"></script>
 </body>

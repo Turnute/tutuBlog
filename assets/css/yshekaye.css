@@ -1,0 +1,508 @@
+/* YsHekAye: carnet d'univers.
+   Toutes les règles sont limitées à .ys-page. */
+.ys-page {
+    --ys-ink: #322833;
+    --ys-paper: #f2e9df;
+    --ys-dark: #211e28;
+    --ys-gold: #e3c9a1;
+    --ys-line: #d3c4b8;
+    --ys-muted: #645661;
+    width: min(1120px, calc(100% - 2rem));
+    line-height: 1.65;
+}
+.ys-page .ys-book {
+    overflow: hidden;
+    border: 1px solid #62545b;
+    border-radius: 18px;
+    background: var(--ys-paper);
+    color: var(--ys-ink);
+    box-shadow: 0 0 0 3px rgba(27,11,26,.42), 0 18px 34px rgba(25,13,22,.24);
+}
+.ys-page .ys-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.5rem,5vw,3.8rem);
+    background: radial-gradient(ellipse at 86% 20%, #5b4755, transparent 56%), linear-gradient(120deg, #292330, #181924);
+    color: #fff3e5;
+}
+.ys-page .ys-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 430px;
+    max-width: 68%;
+    aspect-ratio: 1;
+    top: -100px;
+    right: -40px;
+    border-radius: 50%;
+    opacity: .43;
+    background: repeating-radial-gradient(circle, transparent 0 37px, #c0a88b75 38px 39px, transparent 40px 63px);
+    pointer-events: none;
+}
+.ys-page .ys-hero__content {
+    position: relative;
+    max-width: 62ch;
+}
+.ys-page .ys-back {
+    display: inline-block;
+    margin-bottom: clamp(1.3rem, 4vw, 2.4rem);
+    color: var(--ys-gold);
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+.ys-page .ys-back:hover { text-decoration: underline; }
+.ys-page h1 {
+    margin: 0 0 .8rem;
+    font-size: clamp(3rem, 9.5vw, 6.8rem);
+    letter-spacing: -.055em;
+}
+.ys-page .ys-hero__content > p:last-child {
+    margin-bottom: 0;
+    color: #eddfd7;
+}
+.ys-page .ys-toc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem .7rem;
+    padding: .95rem clamp(1rem, 5vw, 3rem);
+    background: #e9dacb;
+    border-bottom: 1px solid var(--ys-line);
+}
+.ys-page .ys-toc a {
+    padding: .48rem .7rem;
+    color: #4b323e;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: .88rem;
+    font-weight: 700;
+}
+.ys-page .ys-toc a:hover { background: #dac2b2; }
+.ys-page .ys-section {
+    padding: clamp(1.65rem, 5vw, 3rem) clamp(1.2rem, 5vw, 3.7rem);
+    border-bottom: 1px solid var(--ys-line);
+    scroll-margin-top: 122px;
+}
+.ys-page [id] { scroll-margin-top: 122px; }
+.ys-page .ys-section:last-of-type { border-bottom: 0; }
+.ys-page .ys-section__heading {
+    margin-bottom: 1.45rem;
+}
+.ys-page .ys-section__heading h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 4.8vw, 2.75rem);
+    letter-spacing: -.035em;
+}
+.ys-page h3 {
+    margin: 0 0 .5rem;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    letter-spacing: -.018em;
+}
+.ys-page .ys-prose {
+    max-width: 76ch;
+    font-size: 1.025rem;
+}
+.ys-page .ys-prose p,
+.ys-page .ys-region p,
+.ys-page .ys-deities p,
+.ys-page .ys-relations p {
+    margin: 0 0 .9rem;
+}
+.ys-page .ys-prose p:last-child,
+.ys-page .ys-region p:last-child,
+.ys-page .ys-deities p:last-child,
+.ys-page .ys-relations p:last-child { margin-bottom: 0; }
+.ys-page a:not(.ys-button):not(.ys-back):not(.ys-toc a) {
+    color: #693d4b;
+    text-underline-offset: .18em;
+    font-weight: 650;
+}
+.ys-page a:focus-visible,
+.ys-page summary:focus-visible {
+    outline: 3px solid #a85861;
+    outline-offset: 3px;
+}
+.ys-page .ys-note {
+    background: #e8dbcc;
+    border-left: 3px solid #a68b69;
+    margin: 1.7rem 0 0;
+    padding: 1.1rem 1.35rem;
+    border-radius: 0 8px 8px 0;
+}
+.ys-page .ys-note p { margin: 0; max-width: 80ch; }
+.ys-page .ys-nations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.ys-page .ys-region {
+    min-width: 0;
+    padding: 1.2rem 1.3rem 1.4rem;
+    background: #fbf5ee;
+    border: 1px solid var(--ys-line);
+    border-top: 4px solid var(--region-accent, #8b7968);
+    border-radius: 9px;
+    font-size: .95rem;
+}
+.ys-page .ys-deities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0 0;
+}
+.ys-page .ys-deities > article {
+    min-width: 0;
+    background: #e8dbcf;
+    border: 1px solid var(--ys-line);
+    border-radius: 8px;
+    padding: 1.25rem;
+    font-size: .95rem;
+}
+.ys-page .ys-deities h3 { font-size: 1.45rem; }
+.ys-page .ys-reveal {
+    margin-top: 1rem;
+    background: #fbf5ee;
+    border: 1px solid var(--ys-line);
+    border-radius: 8px;
+}
+.ys-page .ys-reveal summary {
+    cursor: pointer;
+    padding: .95rem 1.15rem;
+    font-weight: 750;
+}
+.ys-page .ys-reveal__body {
+    padding: 1rem 1.15rem 1.45rem;
+    border-top: 1px solid var(--ys-line);
+}
+.ys-page .ys-section--dark {
+    background: #26222b;
+    color: #f9eee4;
+    border-color: #4a3d45;
+}
+.ys-page .ys-characters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.05rem;
+}
+.ys-page .ys-character-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: .85rem;
+    padding: 1.45rem;
+    border-radius: 10px;
+    border: 1px solid #755969;
+    color: #fff3e8;
+}
+.ys-page .ys-character-card--agenor { background: linear-gradient(130deg,#502b37,#2a2029); }
+.ys-page .ys-character-card--menat { background: linear-gradient(130deg,#40515d,#262834); }
+.ys-page .ys-character-card h3 {
+    margin: 0;
+    font-size: clamp(1.55rem,4vw,2.2rem);
+}
+.ys-page .ys-character-card p { margin: 0; }
+.ys-page .ys-button {
+    align-self: flex-start;
+    display: inline-block;
+    margin-top: auto;
+    border: 1px solid #cfb89e;
+    border-radius: 7px;
+    background: #f1dac0;
+    color: #34242b;
+    padding: .6rem .9rem;
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 800;
+}
+.ys-page .ys-button:hover { background: #fff0dd; }
+.ys-page.ys-profile { width: min(1120px, calc(100% - 2rem)); }
+.ys-page .ys-hero--agenor { background: radial-gradient(ellipse at 90% 15%, #653e47, transparent 65%), #2b2029; }
+.ys-page .ys-hero--menat { background: radial-gradient(ellipse at 90% 15%, #596874, transparent 65%), #252a35; }
+.ys-page.ys-profile h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
+.ys-page .ys-relations {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.ys-page .ys-relations article { padding: 1.1rem; border: 1px solid var(--ys-line); border-radius: 8px; background: #fbf5ee; }
+.ys-page .ys-profile__footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    padding: 1rem clamp(1rem, 5vw, 3.7rem);
+    background: #e8dbcc;
+    border-top: 1px solid var(--ys-line);
+}
+@media (max-width: 900px) {
+    .ys-page [id], .ys-page .ys-section { scroll-margin-top: 170px; }
+    .ys-page .ys-deities { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 650px) {
+    .ys-page, .ys-page.ys-profile { width: calc(100% - 1.5rem); }
+    .ys-page .ys-nations, .ys-page .ys-characters, .ys-page .ys-relations {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .ys-page .ys-toc { justify-content: flex-start; gap: .2rem; }
+    .ys-page .ys-toc a { font-size: .82rem; padding: .45rem .55rem; }
+    .ys-page .ys-hero::before { opacity: .23; }
+    .ys-page .ys-prose { font-size: 1rem; }
+}
+
+/* Carte du monde de Nébula */
+.ys-page .ys-map {
+    margin: 0 0 1.6rem;
+}
+.ys-page .ys-map__image-link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--ys-line);
+    border-radius: 9px;
+    background: #e4dcca;
+    cursor: zoom-in;
+}
+.ys-page .ys-map img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+.ys-page .ys-map__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .35rem 1rem;
+    margin-top: .55rem;
+    font-size: .79rem;
+    line-height: 1.5;
+    color: var(--ys-muted);
+}
+.ys-page .ys-map__caption a {
+    flex-shrink: 0;
+}
+
+/* Fiches de personnages: fiche d’identité compacte à côté de la seule introduction. */
+.ys-page.ys-profile .ys-hero {
+    padding: clamp(1.2rem,4vw,2.4rem) clamp(1.3rem,5vw,3rem);
+}
+.ys-page.ys-profile .ys-back {
+    margin-bottom: .9rem;
+}
+.ys-page.ys-profile h1 {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+.ys-page .ys-profile__content {
+    min-width: 0;
+}
+.ys-page .ys-profile__content .ys-section {
+    padding: clamp(1.45rem,3.8vw,2.5rem) clamp(1.2rem,4vw,2.5rem);
+}
+.ys-page .ys-portrait {
+    margin: 0;
+    min-width: 0;
+}
+.ys-page .ys-portrait__image {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #aa978e;
+    border-radius: 8px;
+    background: #352c35;
+}
+.ys-page .ys-portrait__image:hover {
+    outline: 2px solid #926772;
+    outline-offset: 2px;
+}
+.ys-page .ys-portrait img,
+.ys-page .ys-character-card__image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    /* Aucune découpe ni déformation des images ou des signatures. */
+}
+.ys-page .ys-portrait figcaption {
+    margin-top: .45rem;
+    font-size: .85rem;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.ys-page .ys-credit {
+    display: block;
+    margin-top: .25rem;
+    font-size: .75rem;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ys-muted);
+    overflow-wrap: anywhere;
+}
+.ys-page .ys-facts {
+    margin: 0;
+    padding: .2rem .85rem;
+    border: 1px solid var(--ys-line);
+    border-radius: 8px;
+    background: #fbf5ee;
+}
+.ys-page .ys-facts > div {
+    padding: .68rem 0;
+    border-bottom: 1px solid var(--ys-line);
+}
+.ys-page .ys-facts > div:last-child { border-bottom: 0; }
+.ys-page .ys-facts dt {
+    margin: 0 0 .1rem;
+    color: var(--ys-muted);
+    font-size: .78rem;
+    font-weight: 750;
+}
+.ys-page .ys-facts dd {
+    margin: 0;
+    font-size: .93rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.ys-page .ys-biography h3:not(:first-child) {
+    margin-top: 1.65rem;
+}
+.ys-page .ys-profile__content .ys-deities--skills {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+.ys-page .ys-relation {
+    min-width: 0;
+}
+.ys-page .ys-relation .ys-portrait--relation {
+    margin-top: .85rem;
+    max-width: 145px;
+}
+.ys-page .ys-relation__portraits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: .6rem;
+    margin-top: .85rem;
+}
+.ys-page .ys-relation__portraits .ys-portrait--relation { margin: 0; }
+.ys-page .ys-relation .ys-credit { margin-bottom: 0; }
+.ys-page .ys-character-card__head {
+    display: grid;
+    grid-template-columns: minmax(70px, 112px) minmax(0,1fr);
+    gap: .9rem;
+    align-items: center;
+}
+.ys-page .ys-character-card__image {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #ffffff3b;
+    border-radius: 7px;
+    background: #211e28;
+}
+.ys-page .ys-character-card__head h3 {
+    overflow-wrap: anywhere;
+}
+.ys-page .ys-character-card__credit {
+    margin-top: .3rem;
+    font-size: .75rem;
+    color: #e9d8c6;
+    line-height: 1.4;
+}
+.ys-page .ys-character-card__credit a {
+    color: #f2dbc0 !important;
+    overflow-wrap: anywhere;
+}
+
+
+/* La colonne latérale ne concerne plus que le portrait.
+   Toutes les autres sections exploitent la largeur de la fiche. */
+.ys-page .ys-profile__content > .ys-section .ys-prose {
+    max-width: none;
+}
+.ys-page .ys-profile__content > .ys-section .ys-reveal__body {
+    max-width: 90ch;
+}
+.ys-page .ys-portrait-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+    grid-template-areas: "portrait identity";
+    gap: clamp(1.25rem,3vw,2rem);
+    align-items: start;
+}
+.ys-page .ys-portrait-layout > .ys-prose {
+    grid-area: portrait;
+    min-width: 0;
+}
+.ys-page .ys-sidebar {
+    grid-area: identity;
+    min-width: 0;
+    padding: .85rem;
+    border: 1px solid var(--ys-line);
+    border-radius: 12px;
+    background: #eadecf;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+}
+.ys-page .ys-sidebar__portraits {
+    display: grid;
+    gap: .65rem;
+    justify-content: center;
+    grid-template-columns: minmax(0, 210px);
+    align-items: start;
+}
+.ys-page .ys-sidebar__portraits--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ys-page .ys-sidebar .ys-portrait figcaption {
+    font-size: .79rem;
+}
+.ys-page .ys-sidebar .ys-credit {
+    font-size: .71rem;
+}
+.ys-page .ys-sidebar .ys-facts {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+.ys-page .ys-sidebar .ys-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+    gap: .6rem;
+    padding: .62rem 0;
+    align-items: baseline;
+}
+.ys-page .ys-sidebar .ys-facts dd {
+    font-size: .84rem;
+}
+.ys-page .ys-sidebar .ys-facts dt {
+    font-size: .77rem;
+}
+@media (max-width: 760px) {
+    .ys-page .ys-portrait-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "identity" "portrait";
+    }
+    .ys-page .ys-sidebar {
+        width: min(100%, 440px);
+        justify-self: center;
+    }
+    .ys-page .ys-sidebar__portraits--pair {
+        grid-template-columns: repeat(2, minmax(0, 180px));
+        justify-content: center;
+    }
+    .ys-page .ys-profile__content .ys-section {
+        padding: 1.55rem 1.2rem;
+    }
+}
+@media (max-width: 470px) {
+    .ys-page .ys-character-card__head {
+        grid-template-columns: minmax(65px, 90px) minmax(0,1fr);
+        gap: .7rem;
+    }
+}
+
+.ys-page .ys-prose,
+.ys-page .ys-note p,
+.ys-page .ys-profile__content > .ys-section .ys-reveal__body {
+    max-width: none;
+}
