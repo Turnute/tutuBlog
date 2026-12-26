@@ -139,15 +139,14 @@
 }
 
 .oc-group {
-    padding: 1.1rem;
+    padding: 0.85rem;
+    min-width: 0;
     border: 1px solid var(--oc-border);
     border-radius: 20px;
     background: var(--oc-panel-soft);
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
-
-    /* Évite une partie du travail de rendu pour les sections hors écran. */
-    content-visibility: auto;
-    contain-intrinsic-size: 420px;
+    content-visibility: visible;
+    contain-intrinsic-size: none;
 }
 
 .oc-group__header {

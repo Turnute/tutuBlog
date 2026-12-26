@@ -16,19 +16,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Onglets biographie (data-tab <-> data-panel)
+  // Onglets indépendants par section
   document.querySelectorAll(".tab-btn").forEach((button) => {
     button.addEventListener("click", () => {
+      const section = button.closest(".section");
       const tab = button.dataset.tab;
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.remove("active"));
+      if (!section) return;
+
+      section.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+
+      section.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.remove("active");
+      });
 
       button.classList.add("active");
-      const target = document.querySelector(`.tab-panel[data-panel="${tab}"]`);
+
+      const target = section.querySelector(
+        `.tab-panel[data-panel="${tab}"]`
+      );
+
       if (target) target.classList.add("active");
     });
-  });
+  }); 
 
   // Détails équipe : bouton + bloc juste après
   document.querySelectorAll(".toggle-details").forEach((button) => {
