@@ -3,24 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'Atelier des Rêves</title>
-
+    <meta name="description" content="Compositions, bandes originales de jeux vidéo, arrangements piano et projet MuVidéo de Turnute.">
+    <title>L'Atelier des Rêves | Musique</title>
     <link rel="stylesheet" href="../assets/css/header.css">
     <link rel="stylesheet" href="../assets/css/index.css">
     <link rel="stylesheet" href="../assets/css/looping_bg.css">
-    <link rel="stylesheet" href="../assets/css/responsive.css" />
-
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/music.css">
     <link rel="icon" type="image/png" href="../assets/images/pfp.png">
 </head>
 
-<body data-nav-theme="music" data-site-logo="">
+<body data-nav-theme="music" data-site-logo="" data-current-page="music">
     <div id="site-header"></div>
 
-    <main class="page-content">
-        <div class="cadre">
-            <h1>WIP</h1>
-            <p>En travaux ! Du balais ! >:[</p>
-        </div>
+    <main class="page-content music-page">
+        <header class="music-intro">
+            <div class="music-intro__content">
+                <h1>Mes musiques</h1>
+                <p>Une sélection de mes compositions et arrangements, principalement autour du jeu vidéo.</p>
+                <div class="music-actions">
+                    <a class="music-button" href="https://www.youtube.com/@Turnute/videos" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
+                    <a class="music-button music-button--secondary" href="https://soundcloud.com/turnute" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-soundcloud" aria-hidden="true"></i> SoundCloud</a>
+                </div>
+            </div>
+            <nav class="music-jump" aria-label="Dans cette page">
+                <a href="#compositions"><i class="fa-solid fa-music" aria-hidden="true"></i><span>Compositions</span><span class="music-jump__arrow" aria-hidden="true">↓</span></a>
+                <a href="#arrangements"><i class="fa-solid fa-file-audio" aria-hidden="true"></i><span>Arrangements piano</span><span class="music-jump__arrow" aria-hidden="true">↓</span></a>
+                <a href="#muvideo"><i class="fa-solid fa-drum" aria-hidden="true"></i><span>MuVidéo</span><span class="music-jump__arrow" aria-hidden="true">↓</span></a>
+            </nav>
+        </header>
+
+        <section class="music-section" id="compositions" aria-labelledby="compositions-title">
+            <header class="music-section__heading">
+                <h2 id="compositions-title">Compositions</h2>
+                <a class="music-text-link" href="https://www.youtube.com/playlist?list=PLhh8TAuHFf6ci8l1ulbs2AvWJaP5Q6BRp" target="_blank" rel="noopener noreferrer">Toutes mes compositions <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="music-feature-grid" id="music-compositions"></div>
+            <div class="music-section__more">
+                <a class="music-text-link" href="https://www.youtube.com/playlist?list=PLhh8TAuHFf6c-VIq2yMXw9LR98BMx1Y45" target="_blank" rel="noopener noreferrer">Bande originale complète de RPG MH CDC10 <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="music-section" id="arrangements" aria-labelledby="arrangements-title">
+            <header class="music-section__heading">
+                <h2 id="arrangements-title">Arrangements piano</h2>
+                <a class="music-text-link" href="https://www.youtube.com/playlist?list=PLhh8TAuHFf6fBjxnQK7CiUC0qqnYWY9RF" target="_blank" rel="noopener noreferrer">Tous mes arrangements <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="music-feature-grid" id="music-arrangements"></div>
+        </section>
+
+        <section class="music-section music-muvideo" id="muvideo" aria-labelledby="muvideo-title">
+            <div class="music-muvideo__about">
+                <img class="music-muvideo__logo" src="../assets/images/music/muvideo-cover.webp" alt="Logo MuVidéo : une manette sur un instrument de percussion" width="2048" height="2048" loading="lazy">
+                <div class="music-muvideo__description">
+                    <div class="music-muvideo__title">
+                        <h2 id="muvideo-title">MuVidéo</h2>
+                        <time id="music-muvideo-year" datetime="2023">2023</time>
+                    </div>
+                    <p>Un projet d'ensemble de percussions qui revisite des musiques de jeux vidéo avec des influences jazz, notamment au marimba et au vibraphone.</p>
+                    <div class="music-actions">
+                        <a class="music-button" href="https://soundcloud.com/turnute/sets/muvideo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-soundcloud" aria-hidden="true"></i> L'album sur SoundCloud</a>
+                        <a class="music-button music-button--secondary" href="https://www.youtube.com/playlist?list=PLhh8TAuHFf6cmZJTU7dtRjCBlzK9gXeHT" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Les clips sur YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="music-carousel" id="music-muvideo-carousel" role="region" aria-roledescription="carrousel" aria-label="Clips de MuVidéo">
+                <div class="music-carousel__stage" id="music-muvideo-stage"></div>
+                <div class="music-carousel__controls">
+                    <button class="music-carousel__arrow" id="music-muvideo-prev" type="button" aria-label="Clip précédent">‹</button>
+                    <div class="music-carousel__dots" id="music-muvideo-dots" role="group" aria-label="Choisir un clip"></div>
+                    <button class="music-carousel__arrow" id="music-muvideo-next" type="button" aria-label="Clip suivant">›</button>
+                </div>
+                <div class="music-carousel__caption">
+                    <div class="music-carousel__caption-text" aria-live="polite">
+                        <h3 id="music-muvideo-track-title"></h3>
+                        <p id="music-muvideo-track-source"></p>
+                    </div>
+                    <a class="music-text-link" id="music-muvideo-track-soundcloud" href="https://soundcloud.com/turnute/sets/muvideo" target="_blank" rel="noopener noreferrer">SoundCloud <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <noscript>
+            <p class="music-noscript">Active JavaScript pour afficher le catalogue, ou retrouve mes morceaux directement sur <a href="https://www.youtube.com/@Turnute/videos">YouTube</a> et <a href="https://soundcloud.com/turnute">SoundCloud</a>.</p>
+        </noscript>
     </main>
 
     <footer class="social-links">
@@ -39,5 +106,7 @@
     </footer>
 
     <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/music-data.js"></script>
+    <script src="../assets/js/music.js"></script>
 </body>
 </html>
