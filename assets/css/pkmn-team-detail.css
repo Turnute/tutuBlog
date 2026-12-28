@@ -1,0 +1,9 @@
+.pkmn-team {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    image-rendering: pixelated;
+}
